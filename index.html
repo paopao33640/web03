@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Cake｜精品蛋糕甜點專賣店</title>
+
+<style>
+:root{
+    --primary:#ff8fb1;
+    --secondary:#fff3f7;
+    --dark:#3b2c35;
+    --light:#ffffff;
+    --gold:#d4a373;
+    --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Microsoft JhengHei",sans-serif;
+    background:#fff;
+    color:var(--dark);
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+img{
+    width:100%;
+    display:block;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(10px);
+    box-shadow:0 2px 20px rgba(0,0,0,.05);
+}
+
+.nav-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 5%;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+.cart-btn{
+    position:relative;
+    cursor:pointer;
+    font-size:24px;
+}
+
+.cart-count{
+    position:absolute;
+    top:-8px;
+    right:-10px;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:var(--primary);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),
+    url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    color:white;
+}
+
+.hero-content{
+    max-width:700px;
+    padding-left:8%;
+}
+
+.hero h1{
+    font-size:65px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 30px;
+    background:var(--primary);
+    color:white;
+    border-radius:50px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* SECTION */
+
+section{
+    padding:100px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:#777;
+}
+
+/* PRODUCTS */
+
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    height:260px;
+    object-fit:cover;
+}
+
+.card-body{
+    padding:20px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.price{
+    color:var(--primary);
+    font-size:24px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.add-btn{
+    width:100%;
+    border:none;
+    padding:12px;
+    background:var(--primary);
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* ABOUT */
+
+.about{
+    background:var(--secondary);
+}
+
+.about-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about img{
+    border-radius:20px;
+    box-shadow:var(--shadow);
+}
+
+.about-text h2{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    line-height:1.9;
+    color:#666;
+}
+
+/* FEATURES */
+
+.features-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.feature{
+    text-align:center;
+    padding:40px 25px;
+    border-radius:20px;
+    background:white;
+    box-shadow:var(--shadow);
+}
+
+.feature-icon{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+/* REVIEWS */
+
+.reviews{
+    background:var(--secondary);
+}
+
+.review-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.review{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+}
+
+.review h4{
+    margin-bottom:10px;
+}
+
+/* CONTACT */
+
+.contact-box{
+    text-align:center;
+    max-width:800px;
+    margin:auto;
+}
+
+.contact-box p{
+    margin:10px 0;
+}
+
+/* FOOTER */
+
+footer{
+    background:#2d2228;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* CART */
+
+.cart-panel{
+    position:fixed;
+    right:-420px;
+    top:0;
+    width:400px;
+    height:100%;
+    background:white;
+    z-index:9999;
+    transition:.4s;
+    box-shadow:-10px 0 30px rgba(0,0,0,.1);
+    display:flex;
+    flex-direction:column;
+}
+
+.cart-panel.active{
+    right:0;
+}
+
+.cart-header{
+    padding:25px;
+    border-bottom:1px solid #eee;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.close-cart{
+    font-size:28px;
+    cursor:pointer;
+}
+
+.cart-items{
+    flex:1;
+    overflow:auto;
+    padding:20px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+    border-bottom:1px solid #eee;
+    padding-bottom:10px;
+}
+
+.cart-footer{
+    padding:25px;
+    border-top:1px solid #eee;
+}
+
+.total{
+    font-size:24px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.checkout{
+    width:100%;
+    padding:14px;
+    border:none;
+    background:var(--primary);
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.4);
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+}
+
+.overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:42px;
+}
+
+.about-wrap{
+    grid-template-columns:1fr;
+}
+
+.nav-links{
+    display:none;
+}
+
+.cart-panel{
+    width:100%;
+}
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">🍰 Sweet Cake</div>
+
+        <div class="nav-links">
+            <a href="#products">熱門商品</a>
+            <a href="#about">品牌故事</a>
+            <a href="#reviews">顧客評價</a>
+            <a href="#contact">聯絡我們</a>
+        </div>
+
+        <div class="cart-btn" id="cartBtn">
+            🛒
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>手作精品蛋糕甜點</h1>
+        <p>
+            嚴選天然食材，每一口都充滿幸福滋味，
+            為生日、聚會與重要時刻增添甜蜜回憶。
+        </p>
+        <a href="#products" class="btn">立即選購</a>
+    </div>
+</section>
+
+<section id="products">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>人氣甜點</h2>
+            <p>每日熱銷精選</p>
+        </div>
+
+        <div class="products-grid">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=900&q=80">
+                <div class="card-body">
+                    <h3>草莓鮮奶油蛋糕</h3>
+                    <p>新鮮草莓與北海道鮮奶油。</p>
+                    <div class="price">$680</div>
+                    <button class="add-btn" onclick="addToCart('草莓鮮奶油蛋糕',680)">加入購物車</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80">
+                <div class="card-body">
+                    <h3>濃情巧克力蛋糕</h3>
+                    <p>70%黑巧克力製作。</p>
+                    <div class="price">$750</div>
+                    <button class="add-btn" onclick="addToCart('濃情巧克力蛋糕',750)">加入購物車</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80">
+                <div class="card-body">
+                    <h3>提拉米蘇</h3>
+                    <p>經典義式風味甜點。</p>
+                    <div class="price">$520</div>
+                    <button class="add-btn" onclick="addToCart('提拉米蘇',520)">加入購物車</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80">
+                <div class="card-body">
+                    <h3>馬卡龍禮盒</h3>
+                    <p>多種口味精選搭配。</p>
+                    <div class="price">$450</div>
+                    <button class="add-btn" onclick="addToCart('馬卡龍禮盒',450)">加入購物車</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80">
+                <div class="card-body">
+                    <h3>紐約起司蛋糕</h3>
+                    <p>濃郁綿密口感。</p>
+                    <div class="price">$620</div>
+                    <button class="add-btn" onclick="addToCart('紐約起司蛋糕',620)">加入購物車</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1464306076886-da185f6a9d05?auto=format&fit=crop&w=900&q=80">
+                <div class="card-body">
+                    <h3>水果塔</h3>
+                    <p>季節水果新鮮製作。</p>
+                    <div class="price">$580</div>
+                    <button class="add-btn" onclick="addToCart('水果塔',580)">加入購物車</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="container">
+
+        <div class="about-wrap">
+
+            <img src="https://images.unsplash.com/photo-1464306076886-da185f6a9d05?auto=format&fit=crop&w=1200&q=80" alt="蛋糕工作室">
+
+            <div class="about-text">
+                <h2>關於 Sweet Cake</h2>
+                <p>
+                    我們堅持每日手工製作，採用天然奶油、
+                    新鮮水果與高品質巧克力，打造兼具外觀與美味的精品甜點。
+                    無論生日派對、節日送禮或下午茶時光，
+                    都希望帶給您最幸福的甜蜜體驗。
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="container">
+
+        <div class="section-title">
+            <h2>品牌特色</h2>
+            <p>讓甜點更有溫度</p>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature">
+                <div class="feature-icon">🍓</div>
+                <h3>新鮮食材</h3>
+                <p>每日採購天然水果與原料。</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">👨‍🍳</div>
+                <h3>職人手作</h3>
+                <p>專業甜點師精心製作。</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🚚</div>
+                <h3>快速配送</h3>
+                <p>提供冷藏宅配服務。</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="reviews" id="reviews">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>顧客好評</h2>
+        </div>
+
+        <div class="review-grid">
+
+            <div class="review">
+                <h4>★★★★★ 林小姐</h4>
+                <p>草莓蛋糕非常漂亮，家人都很喜歡！</p>
+            </div>
+
+            <div class="review">
+                <h4>★★★★★ 王先生</h4>
+                <p>巧克力蛋糕濃郁不甜膩，非常推薦。</p>
+            </div>
+
+            <div class="review">
+                <h4>★★★★★ 陳小姐</h4>
+                <p>配送快速，甜點品質超乎期待。</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+
+        <div class="contact-box">
+            <h2>聯絡我們</h2>
+            <p>📍 台中市甜點大道 88 號</p>
+            <p>📞 04-1234-5678</p>
+            <p>✉ service@sweetcake.com</p>
+            <p>營業時間：09:00 - 21:00</p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 Sweet Cake Dessert Store. All Rights Reserved.
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+        <h3>購物車</h3>
+        <span class="close-cart" id="closeCart">×</span>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+        <div class="total">
+            總計：NT$ <span id="totalPrice">0</span>
+        </div>
+        <button class="checkout">
+            前往結帳
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+const cartBtn = document.getElementById('cartBtn');
+const cartPanel = document.getElementById('cartPanel');
+const overlay = document.getElementById('overlay');
+const closeCart = document.getElementById('closeCart');
+
+cartBtn.onclick = () => {
+    cartPanel.classList.add('active');
+    overlay.classList.add('active');
+};
+
+closeCart.onclick = closePanel;
+overlay.onclick = closePanel;
+
+function closePanel(){
+    cartPanel.classList.remove('active');
+    overlay.classList.remove('active');
+}
+
+function addToCart(name,price){
+
+    cart.push({name,price});
+    total += price;
+
+    document.getElementById('cartCount').textContent = cart.length;
+    document.getElementById('totalPrice').textContent = total;
+
+    renderCart();
+}
+
+function renderCart(){
+
+    const cartItems = document.getElementById('cartItems');
+
+    cartItems.innerHTML = '';
+
+    cart.forEach(item => {
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <span>${item.name}</span>
+                <strong>$${item.price}</strong>
+            </div>
+        `;
+    });
+}
+
+</script>
+
+</body>
+</html>
